@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact  MERQ.node</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><img src="images/logo1.png" alt="" onerror="this.remove()">MERQ<span class="dot">.</span>node<span class="sub">Tech / Media</span>
+    <nav class="links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-cta active">Start a project</a>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section style="padding-top:calc(var(--hh) + 80px);">
+  <div class="wrap">
+    <div class="grid2" style="align-items:start; gap:64px;">
+
+      <div class="reveal">
+        <div class="eyebrow">Get in touch</div>
+        <h1 style="font-size:clamp(32px,4.5vw,48px); margin-bottom:20px;">Let's scope your project.</h1>
+        <p style="color:var(--muted); margin-bottom:40px; font-size:16px;">Tell us what you're building  tech, media, or both  and we'll follow up within a day.</p>
+
+        <div style="margin-bottom:28px;">
+          <div class="eyebrow" style="margin-bottom:8px;">Email</div>
+          <a href="mailto:hello@merc.hub" style="font-size:17px; color:var(--teal-l);">hello@merc.hub</a>
+        </div>
+        <div style="margin-bottom:28px;">
+          <div class="eyebrow" style="margin-bottom:8px;">WhatsApp</div>
+          <a href="https://wa.me/254721153625?text=Hello%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:4px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="flex-shrink:0;"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.02 3.6c-4.9 0-8.9 4-8.9 8.9 0 1.57.4 3.1 1.18 4.44L3 21l4.15-1.28a8.92 8.92 0 0 0 4.87 1.42h.01c4.9 0 8.9-4 8.9-8.9a8.85 8.85 0 0 0-3.33-6.92zm-5.58 13.7h-.01a7.4 7.4 0 0 1-3.77-1.03l-.27-.16-2.8.87.85-2.73-.18-.28a7.4 7.4 0 0 1-1.13-3.95 7.42 7.42 0 0 1 7.43-7.42 7.37 7.37 0 0 1 5.24 2.18 7.36 7.36 0 0 1 2.18 5.25c0 4.09-3.35 7.44-7.44 7.44l-.03-.01zm4.07-5.57c-.22-.11-1.32-.65-1.53-.73-.2-.07-.35-.11-.5.11-.15.22-.58.73-.71.88-.13.15-.26.16-.48.05-.22-.11-.95-.35-1.8-1.11-.67-.6-1.11-1.33-1.24-1.55-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.07-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.05-.6.28-.2.22-.79.77-.79 1.87 0 1.1.81 2.16.92 2.31.11.15 1.6 2.44 3.87 3.42.54.23.96.37 1.29.48.54.17 1.03.15 1.42.09.43-.06 1.32-.54 1.51-1.06.19-.52.19-.97.13-1.06-.05-.1-.2-.15-.42-.26z"/></svg>
+            whatsapp us
+          </a>
+        </div>
+        <div style="margin-bottom:28px;">
+          <div class="eyebrow" style="margin-bottom:8px;">Based in</div>
+          <p style="font-size:17px;">Nairobi, Kenya</p>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Response time</div>
+          <p style="font-size:17px;">Within 24 hours, Mon–Sat</p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <form id="contact-form">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name">
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="you@company.com">
+          </div>
+          <div class="form-field">
+            <label for="track">What do you need?</label>
+            <select id="track" name="track">
+              <option>Tech / Product</option>
+              <option>Media / Brand</option>
+              <option>Both</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="message">Project details</label>
+            <textarea id="message" name="message" required placeholder="What are you building?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send message →</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="signal-divider" style="margin-top:40px;">
+  <svg viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 20 L60 20 L70 5 L80 35 L90 20 L200 20" stroke="#2FBBAD" stroke-width="2" fill="none"/>
+    <path d="M200 20 Q230 5 260 20 T320 20 T400 20" stroke="#FFC768" stroke-width="2" fill="none"/>
+  </svg>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;"><img src="images/logo1.png" alt="" onerror="this.remove()">MERQ<span class="dot">.</span>node</div>
+        <p style="color:var(--muted); font-size:14px; max-width:280px;">A tech and media studio based in Nairobi, building products and stories for Kenyan businesses.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="services.html">Web &amp; Product</a>
+        <a href="services.html">Brand &amp; Media</a>
+        <a href="services.html">Hardware / Edge AI</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@merc.hub">hello@merc.hub</a>
+        <a href="contact.html">Start a project</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MERQ.node. Nairobi, Kenya.</span>
+      <span class="mono">SIGNAL: TECH × MEDIA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="index.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>
