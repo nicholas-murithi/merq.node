@@ -23,9 +23,11 @@
 </header>
 
 <section class="hero">
-  <div class="hero-bg">
-    <img src="images/hero.png" alt="" onerror="this.parentElement.style.display='none'">
-  </div>
+  <div class="hero-bg" id="hero-bg-slideshow">
+  <img src="images/hero.png" alt="" class="hero-bg-img active" onerror="this.remove()">
+  <img src="images/hero2.jpg" alt="" class="hero-bg-img" onerror="this.remove()">
+  <img src="images/hero3.png" alt="" class="hero-bg-img" onerror="this.remove()">
+</div>
   <canvas id="signal-canvas"></canvas>
   <div class="wrap">
     <div class="eyebrow">Nairobi  2026</div>
@@ -313,7 +315,7 @@
       </div>
       <div>
         <h4>Contact</h4>
-        <a href="mailto:hello@merc.hub">hello@merc.hub</a>
+        <a href="mailto:merqnode@gmail.com">merqnode@gmail.com</a>
         <a href="contact.html">Start a project</a>
       </div>
     </div>

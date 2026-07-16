@@ -42,6 +42,19 @@
   draw();
 })();
 
+
+/* ─── HERO SLIDESHOW CYCLING ─── */
+(function () {
+  const slides = document.querySelectorAll('#hero-bg-slideshow .hero-bg-img');
+  if (slides.length < 2) return; // only one image, nothing to cycle
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 6000); // change photo every 6 seconds
+})();
+
 /* ─── SCROLL PROGRESS BAR (auto-injected, no HTML needed) ─── */
 (function () {
   const bar = document.createElement('div');

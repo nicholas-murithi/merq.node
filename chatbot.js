@@ -2,7 +2,7 @@
   const FAQ = [
     {
       keywords: ['hello', 'hi', 'hey', 'sasa', 'niaje'],
-      answer: "Hey! 👋 I'm the MERC.hub assistant. Ask me about our services, pricing, timelines, or how to start a project."
+      answer: "Hey! 👋 I'm the MERQ.node assistant. Ask me about our services, pricing, timelines, or how to start a project."
     },
     {
       keywords: ['service', 'offer', 'do you do', 'what do you'],
@@ -38,7 +38,7 @@
     },
     {
       keywords: ['team', 'who', 'founder', 'people'],
-      answer: "We're a three-person studio — engineering, media/brand, and operations  based in Nairobi. Direct access to whoever's building your product, no account managers in between."
+      answer: "We're a three-person studio engineering, media/brand, and operations  based in Nairobi. Direct access to whoever's building your product, no account managers in between."
     },
     {
       keywords: ['where', 'located', 'location', 'nairobi', 'kenya', 'based'],
@@ -46,7 +46,7 @@
     },
     {
       keywords: ['contact', 'email', 'reach', 'talk', 'get in touch', 'start a project', 'hire'],
-      answer: "Best way in: hello@merc.hub, or fill out the [Contact page](contact.html)  we usually reply within 24 hours, Mon–Sat."
+      answer: "Best way in: merqnode@gmail.com, or fill out the [Contact page](contact.html)  we usually reply within 24 hours, Mon–Sat."
     },
     {
       keywords: ['work', 'portfolio', 'project', 'example', 'case study'],
@@ -54,11 +54,11 @@
     },
     {
       keywords: ['thank', 'thanks', 'asante'],
-      answer: "You're welcome! Anything else you'd like to know about MERC.hub?"
+      answer: "You're welcome! Anything else you'd like to know about MERQ.node?"
     },
   ];
 
-  const FALLBACK = "I don't have a specific answer for that yet — but I can tell you about our **services**, **pricing**, **timelines**, or how to **start a project**. What would you like to know?";
+  const FALLBACK = "I don't have a specific answer for that yet but I can tell you about our **services**, **pricing**, **timelines**, or how to **start a project**. What would you like to know?";
 
   const QUICK_QUESTIONS = [
     'What services do you offer?',
@@ -76,7 +76,6 @@
   }
 
   /* ---------- 2. RENDER MARKDOWN-LITE ---------- */
-  // Minimal support for **bold**, bullet lines, and [text](link.html)
   function renderRich(text) {
     let html = text
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -199,7 +198,7 @@
     }
 
     // greet once
-    addMessage('assistant', "Hi! I'm the MERC.hub assistant. Ask me about services, pricing, timelines, or how to start a project.");
+    addMessage('assistant', "Hi! I'm the MERQ.node assistant. Ask me about services, pricing, timelines, or how to start a project.");
     renderQuickQuestions();
 
     btn.addEventListener('click', () => {
