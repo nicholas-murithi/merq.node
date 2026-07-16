@@ -159,3 +159,23 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     setTimeout(() => { btn.textContent = original; btn.style.opacity = '1'; }, 2400);
   });
 })();
+
+
+/* ─── WORK CARD 3D TILT (follows cursor) ─── */
+document.querySelectorAll('.grid3 .work-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -6;
+    const rotateY = ((x - centerX) / centerX) * 6;
+    card.classList.add('tilting');
+    card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.classList.remove('tilting');
+    card.style.transform = '';
+  });
+});

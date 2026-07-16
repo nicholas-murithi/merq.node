@@ -35,9 +35,7 @@ body{
   0%{background-size:100%;}
   100%{background-size:118%;}
 }
-@media (max-width:768px){
-  body{background-attachment:scroll; animation:none;}
-}
+
 @media (prefers-reduced-motion: reduce){
   body{animation:none;}
 }
@@ -419,4 +417,155 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width:480px){
   #mhub-chat-window{bottom:88px; right:16px;}
   #mhub-chat-btn{bottom:16px; right:16px;}
+}
+
+
+/* ---------- TESTIMONIALS MARQUEE ---------- */
+.marquee-viewport{
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track{
+  display:flex; gap:24px; width:max-content;
+  animation:marquee-scroll 32s linear infinite;
+}
+.marquee-viewport:hover .marquee-track{
+  animation-play-state:paused;
+}
+.testimonial-card{
+  width:340px; flex-shrink:0;
+  transition:transform .25s ease, border-color .25s ease;
+}
+.testimonial-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--teal-l);
+}
+@keyframes marquee-scroll{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+@media (prefers-reduced-motion: reduce){
+  .marquee-track{animation:none;}
+}
+
+/* ---------- PROJECT MARQUEE — inverted-V chevron ---------- */
+.project-marquee-viewport{
+  overflow:hidden; padding:40px 0; display:flex; flex-direction:column; gap:32px;
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.project-marquee-track{
+  display:flex; gap:24px; width:max-content;
+}
+.project-track-left{
+  animation:proj-scroll-left 36s linear infinite;
+  transform:rotate(-2.5deg) translateX(-2%);
+}
+.project-track-right{
+  animation:proj-scroll-right 36s linear infinite;
+  transform:rotate(2.5deg) translateX(-2%);
+}
+.project-marquee-viewport:hover .project-marquee-track{
+  animation-play-state:paused;
+}
+.project-card{
+  width:320px; flex-shrink:0; display:block;
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+@keyframes proj-scroll-left{
+  from{transform:rotate(-2.5deg) translateX(0);}
+  to{transform:rotate(-2.5deg) translateX(-50%);}
+}
+@keyframes proj-scroll-right{
+  from{transform:rotate(2.5deg) translateX(-50%);}
+  to{transform:rotate(2.5deg) translateX(0);}
+}
+@media (max-width:768px){
+  .project-track-left, .project-track-right{transform:rotate(0deg) translateX(-2%);}
+}
+@media (prefers-reduced-motion: reduce){
+  .project-track-left, .project-track-right{animation:none;}
+}
+
+
+/* ---------- WORK CARD ANIMATIONS (staggered entrance + hover shine) ---------- */
+.grid3 .work-card:nth-child(1){transition-delay:0s;}
+.grid3 .work-card:nth-child(2){transition-delay:.08s;}
+.grid3 .work-card:nth-child(3){transition-delay:.16s;}
+.grid3 .work-card:nth-child(4){transition-delay:.24s;}
+.grid3 .work-card:nth-child(5){transition-delay:.32s;}
+.grid3 .work-card:nth-child(6){transition-delay:.4s;}
+
+.work-card{
+  position:relative;
+  transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.work-card:hover{
+  transform:translateY(-8px) scale(1.015);
+}
+
+/* shine sweep across the image on hover */
+.work-card .thumb::before{
+  content:'';
+  position:absolute; top:0; left:-150%; width:60%; height:100%;
+  background:linear-gradient(115deg, transparent, rgba(255,255,255,.15), transparent);
+  transform:skewX(-20deg);
+  transition:left .6s ease;
+  z-index:2; pointer-events:none;
+}
+.work-card:hover .thumb::before{
+  left:150%;
+}
+
+/* icon/category tag gentle pulse on hover */
+.work-card:hover .cat{
+  color:var(--amber-l);
+}
+.work-card .cat{
+  transition:color .3s ease;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .work-card, .work-card .thumb::before{transition:none !important;}
+}
+
+/* ---------- WORK CARD — creative float + 3D tilt ---------- */
+.grid3 .work-card{
+  animation:card-float 6s ease-in-out infinite;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.grid3 .work-card:nth-child(1){animation-delay:0s;}
+.grid3 .work-card:nth-child(2){animation-delay:.9s;}
+.grid3 .work-card:nth-child(3){animation-delay:1.8s;}
+.grid3 .work-card:nth-child(4){animation-delay:2.7s;}
+.grid3 .work-card:nth-child(5){animation-delay:3.6s;}
+.grid3 .work-card:nth-child(6){animation-delay:4.5s;}
+
+@keyframes card-float{
+  0%, 100%{transform:translateY(0px);}
+  50%{transform:translateY(-8px);}
+}
+
+/* pause the idle float while actively tilting on hover, so they don't fight */
+.work-card.tilting{animation-play-state:paused;}
+
+.work-card .thumb::before{
+  content:'';
+  position:absolute; top:0; left:-150%; width:60%; height:100%;
+  background:linear-gradient(115deg, transparent, rgba(255,255,255,.15), transparent);
+  transform:skewX(-20deg);
+  transition:left .6s ease;
+  z-index:2; pointer-events:none;
+}
+.work-card:hover .thumb::before{
+  left:150%;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .work-card{animation:none !important;}
+}
+@media (max-width:768px){
+  .work-card{animation:none;} /* skip idle float on mobile, keeps scrolling smooth */
 }
