@@ -34,7 +34,7 @@
     },
     {
       keywords: ['time', 'long', 'timeline', 'how fast', 'duration'],
-      answer: "Timelines depend on scope  a simple site can ship in 1–2 weeks, while a custom app or full brand system usually runs 4–8 weeks. We'll give you a firm timeline after a short scoping call."
+      answer: "Timelines depend on scope  a simple site can ship in 4–8 weeks, while a custom app or full brand system usually runs 8–12 weeks. We'll give you a firm timeline after a short scoping call."
     },
     {
       keywords: ['team', 'who', 'founder', 'people'],
