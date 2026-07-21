@@ -159,21 +159,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 });
 
 
-(function () {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const original = btn.textContent;
-    btn.textContent = 'Sent ✓';
-    btn.style.opacity = '.8';
-    form.reset();
-    setTimeout(() => { btn.textContent = original; btn.style.opacity = '1'; }, 2400);
-  });
-})();
-
-
 /* ─── WORK CARD 3D TILT (follows cursor) ─── */
 document.querySelectorAll('.grid3 .work-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
