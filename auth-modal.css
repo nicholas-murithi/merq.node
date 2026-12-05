@@ -2,7 +2,7 @@
 .auth-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(11,14,17,0.75);
+  background: rgba(6,6,7,0.7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,9 +16,9 @@
   pointer-events: auto;
 }
 .auth-modal {
-  background: #14181c;
+  background: rgba(18,18,20,.88); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 30px 70px rgba(0,0,0,.7);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 14px;
+  border-radius: 28px;
   padding: 32px;
   width: 100%;
   max-width: 380px;
@@ -51,7 +51,7 @@
   font-size: 14px;
 }
 .auth-tab.active {
-  border-color: var(--teal-l, #2FBBAD);
+  border-color: var(--accent, #f2f2f0);
   color: #fff;
 }
 .auth-form { display: none; flex-direction: column; gap: 14px; }
@@ -96,4 +96,4 @@
   color: #fff;
 }
 #nav-auth-slot { display: inline-flex; align-items: center; gap: 8px; }
-.nav-user { color: var(--teal-l, #2FBBAD); font-size: 14px; }
+.nav-user { color: var(--accent, #f2f2f0); font-size: 14px; }

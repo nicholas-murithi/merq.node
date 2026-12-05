@@ -1,90 +1,22 @@
-(function () {
-  const canvas = document.getElementById('signal-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let w, h, t = 0;
-
-  function resize() {
-    w = canvas.width = canvas.offsetWidth;
-    h = canvas.height = canvas.offsetHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const midY = h * 0.55;
-
-    // Left half: code pulse (teal) — sharp steps
-    ctx.beginPath();
-    ctx.strokeStyle = 'rgba(47,187,173,0.55)';
-    ctx.lineWidth = 2;
-    for (let x = 0; x < w * 0.5; x += 6) {
-      const step = Math.sin((x * 0.05) + t) > 0 ? 18 : -18;
-      const y = midY + (x % 48 < 24 ? step : -step * 0.4);
-      x === 0 ? ctx.moveTo(x, midY) : ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Right half: broadcast wave (amber) — smooth sine
-    ctx.beginPath();
-    ctx.strokeStyle = 'rgba(255,199,104,0.55)';
-    ctx.lineWidth = 2;
-    for (let x = w * 0.5; x < w; x += 4) {
-      const y = midY + Math.sin(x * 0.025 + t * 1.4) * 26 * Math.sin((x - w * 0.5) * 0.01);
-      ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    t += 0.03;
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-
-/* ─── HERO SLIDESHOW CYCLING ─── */
-(function () {
-  const slides = document.querySelectorAll('#hero-bg-slideshow .hero-bg-img');
-  if (slides.length < 2) return; // only one image, nothing to cycle
-  let current = 0;
-  setInterval(() => {
-    slides[current].classList.remove('active');
-    current = (current + 1) % slides.length;
-    slides[current].classList.add('active');
-  }, 6000); // change photo every 6 seconds
-})();
-
-/* ─── SCROLL PROGRESS BAR (auto-injected, no HTML needed) ─── */
+/* ─── SCROLL PROGRESS BAR (auto-injected) ─── */
 (function () {
   const bar = document.createElement('div');
   bar.id = 'mhub-scroll-progress';
   document.body.appendChild(bar);
   function update() {
     const h = document.documentElement;
-    const scrolled = h.scrollTop;
     const max = h.scrollHeight - h.clientHeight;
-    bar.style.width = max > 0 ? (scrolled / max * 100) + '%' : '0%';
+    bar.style.width = max > 0 ? (h.scrollTop / max * 100) + '%' : '0%';
   }
   window.addEventListener('scroll', update);
   window.addEventListener('resize', update);
   update();
 })();
 
-/* ─── SCROLL-TO-EXPLORE CUE (click scrolls to next section) ─── */
-document.querySelectorAll('.scroll-cue').forEach(cue => {
-  cue.addEventListener('click', () => {
-    const hero = cue.closest('section');
-    const next = hero ? hero.nextElementSibling : null;
-    (next || document.body).scrollIntoView({ behavior: 'smooth' });
-  });
-});
-
 /* ─── HEADER SCROLL STATE ─── */
 window.addEventListener('scroll', () => {
   const h = document.getElementById('site-header');
-  if (!h) return;
-  h.style.background = window.scrollY > 40 ? 'rgba(11,14,17,0.95)' : 'rgba(11,14,17,0.75)';
+  if (h) h.classList.toggle('scrolled', window.scrollY > 40);
 });
 
 /* ─── MOBILE NAV ─── */
@@ -105,7 +37,10 @@ window.addEventListener('scroll', () => {
 /* ─── SCROLL REVEAL ─── */
 (function () {
   const targets = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || !targets.length) return;
+  if (!('IntersectionObserver' in window) || !targets.length) {
+    targets.forEach(t => t.classList.add('revealed'));
+    return;
+  }
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
@@ -146,34 +81,77 @@ document.querySelectorAll('.price-tab').forEach(btn => {
   });
 });
 
-/* ─── WORK FILTER (work.html) ─── */
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    document.querySelectorAll('.work-card').forEach(card => {
-      card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+/* ─── PROJECT CARD 3D TILT (desktop hover only) ─── */
+if (window.matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.grid3 .work-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const rx = ((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -5;
+      const ry = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 5;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
     });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
-});
+}
 
+/* ─── MOTION: scroll parallax + mouse depth + glass light ─── */
+(function () {
+  const root = document.documentElement;
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { root.style.setProperty('--sy', window.scrollY); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-/* ─── WORK CARD 3D TILT (follows cursor) ─── */
-document.querySelectorAll('.grid3 .work-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -6;
-    const rotateY = ((x - centerX) / centerX) * 6;
-    card.classList.add('tilting');
-    card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
+  if (window.matchMedia('(hover: hover)').matches) {
+    window.addEventListener('mousemove', e => {
+      root.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+      root.style.setProperty('--py', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+    }, { passive: true });
+
+    document.querySelectorAll('.card, .work-card').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+})();
+
+/* ─── PROJECT CAROUSEL DOTS (home) ─── */
+(function () {
+  const track = document.getElementById('proj-track');
+  const dotsWrap = document.getElementById('proj-dots');
+  if (!track || !dotsWrap) return;
+  const cards = Array.from(track.children);
+  cards.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Show project ' + (i + 1));
+    b.addEventListener('click', () => track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft - 8, behavior: 'smooth' }));
+    dotsWrap.appendChild(b);
   });
-  card.addEventListener('mouseleave', () => {
-    card.classList.remove('tilting');
-    card.style.transform = '';
+  const dots = Array.from(dotsWrap.children);
+  function sync() {
+    const max = track.scrollWidth - track.clientWidth;
+    const idx = max <= 4 ? 0 : Math.round(track.scrollLeft / max * (cards.length - 1));
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+
+/* ─── CONTACT PAGE: prefill from the banner form (?name=&email=&message=) ─── */
+(function () {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const q = new URLSearchParams(location.search);
+  ['name', 'email', 'message'].forEach(k => {
+    const el = document.getElementById(k);
+    if (el && q.get(k)) el.value = q.get(k);
   });
-});
+})();

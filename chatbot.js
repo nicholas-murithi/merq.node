@@ -6,11 +6,11 @@
     },
     {
       keywords: ['service', 'offer', 'do you do', 'what do you'],
-      answer: "We work across two tracks:\n\n**Tech**  web apps, e-commerce, M-Pesa & SMS integration, AI chatbots, edge-AI/hardware prototypes.\n\n**Media**  brand identity, logo design, video production, social & paid marketing.\n\nWant rates for a specific one? Ask me, or check the [Services page](services.html)."
+      answer: "We're a software and AI engineering studio:\n\n• Web apps & e-commerce\n• M-Pesa & SMS integration\n• AI chatbots\n• Edge-AI / hardware prototypes\n\nWant rates for a specific one? Ask me, or check the [Services page](services.html)."
     },
     {
       keywords: ['price', 'cost', 'rate', 'charge', 'how much', 'quote', 'ksh', 'kes'],
-      answer: "Rough starting ranges (KES):\n\n• Portfolio site  9,590–15,590\n• Business site  25,000–70,000\n• E-commerce  60,000–200,000+\n• Custom web app  100,000–500,000+\n• Logo & branding  from 15,000\n• Video production  from 8,000/video\n• AI chatbot  from 25,000\n\nFull breakdown is on the [Services page](services.html)  final quotes depend on scope."
+      answer: "Rough starting ranges (KES):\n\n• Portfolio site: 9,590 to 15,590\n• Business site: 25,000 to 70,000\n• E-commerce: 60,000 to 200,000+\n• Custom web app: 100,000 to 500,000+\n• AI chatbot: from 25,000\n\nFull breakdown is on the [Services page](services.html): final quotes depend on scope."
     },
     {
       keywords: ['web', 'website', 'app', 'ecommerce', 'e-commerce', 'marketplace'],
@@ -25,20 +25,12 @@
       answer: "We build AI chatbots trained on your business logic, connected to WhatsApp, Telegram, or your website  from KES 25,000. (Fun fact: this very chat widget is one we built!)"
     },
     {
-      keywords: ['video', 'media', 'brand', 'logo', 'design', 'content'],
-      answer: "On the media side we do logo & brand identity systems, short-form video (Reels/TikTok), corporate promos, and full post-production  from KES 3,000 for a single asset up to full brand books for larger companies."
-    },
-    {
-      keywords: ['marketing', 'ads', 'social media', 'seo', 'ppc'],
-      answer: "We run social media management, paid ads (Google/Meta), and SEO  starting from KES 20,000/month, or KES 30,000/month for full social management."
-    },
-    {
       keywords: ['time', 'long', 'timeline', 'how fast', 'duration'],
-      answer: "Timelines depend on scope  a simple site can ship in 4–8 weeks, while a custom app or full brand system usually runs 8–12 weeks. We'll give you a firm timeline after a short scoping call."
+      answer: "Timelines depend on scope: a simple site can ship in 4 to 8 weeks, while a custom app usually runs 8 to 12 weeks. We'll give you a firm timeline after a short scoping call."
     },
     {
       keywords: ['team', 'who', 'founder', 'people'],
-      answer: "We're a three-person studio engineering, media/brand, and operations  based in Nairobi. Direct access to whoever's building your product, no account managers in between."
+      answer: "We're a small engineering studio based in Nairobi. Direct access to whoever's building your product, no account managers in between."
     },
     {
       keywords: ['where', 'located', 'location', 'nairobi', 'kenya', 'based'],
@@ -46,11 +38,11 @@
     },
     {
       keywords: ['contact', 'email', 'reach', 'talk', 'get in touch', 'start a project', 'hire'],
-      answer: "Best way in: merqnode@gmail.com, or fill out the [Contact page](contact.html)  we usually reply within 24 hours, Mon–Sat."
+      answer: "Best way in: merqnode@gmail.com, or fill out the [Contact page](contact.html)  we usually reply within 24 hours, Mon to Sat."
     },
     {
       keywords: ['work', 'portfolio', 'project', 'example', 'case study'],
-      answer: "Check out the [Work page](work.html)  includes 3FTERS (a thrift marketplace with M-Pesa checkout), RESQU (an offline fire-detection prototype), and several brand/portfolio projects."
+      answer: "Check out the [Work page](work.html): includes 3FTERS (a thrift marketplace with M-Pesa checkout), RESQU (an offline detection prototype), and Nyumba (a house-hunting app concept)."
     },
     {
       keywords: ['thank', 'thanks', 'asante'],
