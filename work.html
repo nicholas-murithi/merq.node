@@ -25,59 +25,68 @@
 
 <section class="page-hero">
   <div class="wrap">
+    <div class="ph-copy">
     <div class="eyebrow reveal">Selected Work</div>
     <h1 class="reveal">Engineering work, <span class="script">shipped.</span></h1>
-    <p class="lead reveal">Every project is unique. Here are the products we're proud to have built.</p>
+    <p class="lead reveal">Every project is unique. Here are the products we're proud to have built, with the tools behind each one.</p>
+    </div>
+    <div class="page-art"><div class="blob"></div><img class="page-photo" src="images/work-character.png" alt="" onerror="this.closest('.page-art').remove()"></div>
   </div>
 </section>
 
-<section class="band" style="padding-top:64px;">
+<section class="band" style="padding-top:56px;">
   <div class="wrap">
-    <div class="grid3 proj-grid">
-        <a href="https://3fters.vercel.app" target="_blank" rel="noopener" class="card proj-card reveal">
+    <div class="work-filters reveal" role="group" aria-label="Filter projects">
+      <button class="filter-btn proj-filter active" data-filter="all">All</button>
+      <button class="filter-btn proj-filter" data-filter="web">Web &amp; Commerce</button>
+      <button class="filter-btn proj-filter" data-filter="ai">AI &amp; Detection</button>
+    </div>
+    <div class="grid3 proj-grid" id="proj-grid">
+        <a href="https://3fters.vercel.app" target="_blank" rel="noopener" class="card proj-card reveal" data-cat="web">
           <div class="proj-img"><img src="images/3fters.jpeg" alt="3FTERS preview" loading="lazy" onerror="this.remove()"></div>
           <div class="proj-meta">
             <div><h3>3FTERS</h3><small>Tech · Marketplace</small></div>
             <span class="circ-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
-          <p class="proj-desc">Thrift clothing marketplace built with Node/Express, PostgreSQL, Cloudinary, M-Pesa STK push and SMS order updates.</p>
+          <p class="proj-desc">Thrift clothing marketplace built with Node/Express, PostgreSQL, Cloudinary, M-Pesa STK push and SMS order updates.</p><div class="tags"><span>Node/Express</span><span>PostgreSQL</span><span>Cloudinary</span><span>M-Pesa STK push</span><span>SMS updates</span></div>
         </a>
-        <a href="https://nicholasdevs.vercel.app/" target="_blank" rel="noopener" class="card proj-card reveal">
+        <a href="https://nicholasdevs.vercel.app/" target="_blank" rel="noopener" class="card proj-card reveal" data-cat="web">
           <div class="proj-img"><img src="images/nick.jpeg" alt="Portfolio preview" loading="lazy" onerror="this.remove()"></div>
           <div class="proj-meta">
             <div><h3>Portfolio</h3><small>Tech · Portfolio</small></div>
             <span class="circ-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
-          <p class="proj-desc">Personal developer portfolio with a filterable project grid, tabbed pricing panels and a glass-card services table.</p>
+          <p class="proj-desc">Personal developer portfolio with a filterable project grid, tabbed pricing panels and a glass-card services table.</p><div class="tags"><span>Filterable grid</span><span>Pricing tabs</span><span>Glass cards</span></div>
         </a>
-        <a href="#" class="card proj-card reveal">
+        <a href="#" class="card proj-card reveal" data-cat="web">
           <div class="proj-img"><img src="images/househunt.jpeg" alt="Nyumba preview" loading="lazy" onerror="this.remove()"></div>
           <div class="proj-meta">
             <div><h3>Nyumba</h3><small>Tech · Concept · Under production</small></div>
             <span class="circ-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
-          <p class="proj-desc">React + Supabase concept for Kenya-focused house hunting, with M-Pesa STK Push and a ten-table schema.</p>
+          <p class="proj-desc">React + Supabase concept for Kenya-focused house hunting, with M-Pesa STK Push and a ten-table schema.</p><div class="tags"><span>React</span><span>Supabase</span><span>M-Pesa STK Push</span><span>10-table schema</span></div>
         </a>
-        <a href="#" class="card proj-card reveal">
+        <a href="#" class="card proj-card reveal" data-cat="ai">
           <div class="proj-img"><img src="images/resque.jpeg" alt="Resque preview" loading="lazy" onerror="this.remove()"></div>
           <div class="proj-meta">
             <div><h3>Resque</h3><small>Tech · Internal Tool · Under production</small></div>
             <span class="circ-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
-          <p class="proj-desc">Detection and rapid response system.</p>
+          <p class="proj-desc">Detection and rapid response system.</p><div class="tags"><span>Detection</span><span>Rapid response</span></div>
         </a>
     </div>
+    <p class="work-note reveal">Client details are kept confidential where needed. Descriptions explain the type of system and its core features.</p>
   </div>
 </section>
 
 <section class="cta-band">
   <div class="wrap cta-grid">
     <div class="cta-left reveal">
-      <svg class="envelope" viewBox="0 -18 220 178" aria-hidden="true">
-  <g transform="rotate(-6 100 50)"><rect x="38" y="-14" width="124" height="112" rx="10" fill="#f2efe8"/>
-    <text x="100" y="18" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#2b2b2e">Let's create</text>
-    <text x="100" y="42" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#2b2b2e">something</text>
-    <text x="100" y="66" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#2b2b2e">amazing!</text></g>
+      <svg class="envelope" viewBox="0 -34 220 194" aria-hidden="true">
+  <g transform="rotate(-6 100 40)"><rect x="38" y="-30" width="124" height="116" rx="10" fill="#f2efe8"/>
+    <text x="100" y="2" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#2b2b2e">Let's create</text>
+    <text x="100" y="26" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#2b2b2e">something</text>
+    <text x="100" y="50" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#2b2b2e">amazing!</text></g>
   <rect x="14" y="62" width="192" height="94" rx="14" fill="#d9d5cc"/>
   <path d="M14 76l96 52 96-52" fill="none" stroke="#b6b1a6" stroke-width="3"/>
   <path d="M14 156l70-46M206 156l-70-46" stroke="#b6b1a6" stroke-width="3"/>

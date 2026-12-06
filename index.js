@@ -155,3 +155,24 @@ if (window.matchMedia('(hover: hover)').matches) {
     if (el && q.get(k)) el.value = q.get(k);
   });
 })();
+
+/* ─── FAQ: open one answer at a time ─── */
+(function () {
+  const items = document.querySelectorAll('.faq details');
+  items.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) items.forEach(o => { if (o !== d) o.open = false; });
+  }));
+})();
+
+/* ─── WORK PAGE: project filter ─── */
+(function () {
+  const btns = document.querySelectorAll('.proj-filter');
+  const cards = document.querySelectorAll('#proj-grid .proj-card');
+  if (!btns.length) return;
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.filter;
+    cards.forEach(c => c.classList.toggle('is-hidden', !(f === 'all' || c.dataset.cat === f)));
+  }));
+})();
