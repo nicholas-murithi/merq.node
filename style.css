@@ -805,3 +805,23 @@ html,body{max-width:100%;}
 .card.ind.has-scene .ind-tag{border:none; padding:0; margin-bottom:12px;}
 @keyframes scan{0%,100%{top:34px; opacity:.2;} 50%{top:150px; opacity:1;}}
 @media(max-width:700px){.scene{height:164px;}}
+
+
+/* ---------- MOBILE PERFORMANCE (phones and tablets only; desktop unchanged) ---------- */
+@media (max-width:900px){
+  /* lighter glass: big blurs are the most expensive thing on mid-range phones */
+  header{-webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);}
+  .card, .work-card{-webkit-backdrop-filter:blur(10px) saturate(140%); backdrop-filter:blur(10px) saturate(140%);}
+  .glass-card{-webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);}
+  .hero2-art .blob, .page-art .blob{-webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);}
+  footer{-webkit-backdrop-filter:none; backdrop-filter:none;}
+
+  /* stop endless background animation (keeps the look, drops the constant repainting) */
+  body::before{animation:none; will-change:auto;}
+  .bg-blocks i{animation:none;}
+  .card, .work-card{animation:none;}
+  .card::after, .work-card::after{animation:none;}
+  .hero2-art .blob, .page-art .blob{animation:none;}
+  .screen.s1, .screen.s2, .chip, .chip-exp, .chip-mpesa, .envelope{animation:none;}
+  .hero-photo, .page-photo{animation:none;}
+}
